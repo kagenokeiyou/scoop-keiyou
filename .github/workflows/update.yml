@@ -1,0 +1,60 @@
+name: Update Scoop bucket
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'bucket/*.json'
+      - 'bin/update-readme.ps1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scoop-bucket-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Get Scoop
+        if: github.event_name != 'push'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
+          path: .scoop
+          persist-credentials: false
+
+      - name: Update versions and hashes
+        id: check
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: ./bin/update-bucket.ps1 -ScoopRoot "$PWD/.scoop"
+
+      - name: Generate application list
+        run: ./bin/update-readme.ps1
+
+      - name: Publish changes
+        run: |
+          git add -- README.md bucket
+          if ($LASTEXITCODE -ne 0) { throw 'git add failed' }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { throw 'git diff failed' }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Scoop manifests and application list'
+          if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }
+          git push origin HEAD:main
+
+      - name: Report failed checks
+        if: steps.check.outcome == 'failure'
+        run: throw 'Some manifests failed to update. See the version check log.'

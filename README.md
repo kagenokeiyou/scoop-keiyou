@@ -12,9 +12,11 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 
 ## 软件列表
 
-| 软件 | 包名 | 功能 | 架构 |
-| --- | --- | --- | --- |
-| [Remote Control](https://github.com/Peteroooooooo/remote-control) | [`remote-control`](bucket/remote-control.json) | 远程桌面、终端和文件传输 | x64 |
+<!-- apps:start -->
+| 软件 | 包名 | 版本 | 功能 | 架构 |
+| --- | --- | --- | --- | --- |
+| [Remote Control](https://github.com/Peteroooooooo/remote-control) | [`remote-control`](bucket/remote-control.json) | 1.3.6 | 免账号的远程桌面、终端和文件传输 | x64 |
+<!-- apps:end -->
 
 点击软件名可访问上游项目，点击包名可查看对应的安装清单。
 
@@ -37,3 +39,9 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 - 从开始菜单打开 **Remote Control**，或运行 `remote-control`。安装时不会启动程序或启用后台服务。
 - 上游建议同时更新各端和自建中转服务，以免版本不兼容。
 - 如果启用过后台服务，请先在应用设置中卸载该服务，再卸载软件。
+
+## 维护软件源
+
+[GitHub Actions](https://github.com/kagenokeiyou/scoop-keiyou/actions/workflows/update.yml) 每 6 小时检查一次上游版本，也可手动运行。发现新版时，Scoop 会更新下载地址和哈希值。推送清单到 `main` 时也会重新生成软件列表。
+
+添加软件时，在 `bucket/` 下创建 JSON 清单并配置 `checkver` 和 `autoupdate`。表格使用第一个开始菜单快捷方式的名称，没有快捷方式时使用包名。在本地运行 `pwsh -File bin/update-readme.ps1` 可预览列表。

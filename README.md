@@ -44,4 +44,6 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 
 [GitHub Actions](https://github.com/kagenokeiyou/scoop-keiyou/actions/workflows/update.yml) 每天 UTC 00:00（北京时间 08:00）检查一次上游版本，也可手动运行。发现新版时，Scoop 会更新下载地址和哈希值。推送清单到 `main` 时也会重新生成软件列表。
 
+使用 GitHub Releases 的软件跟随上游 Latest 发布。是否跳过预发布版本以 GitHub 的 `prerelease` 标记为准。即使版本号包含 RC 或 Beta，只要上游将其标为非预发布并设为 Latest，软件源也会更新。
+
 添加软件时，在 `bucket/` 下创建 JSON 清单并配置 `checkver` 和 `autoupdate`。表格使用第一个开始菜单快捷方式的名称，没有快捷方式时使用包名。在本地运行 `pwsh -File bin/update-readme.ps1` 可预览列表。

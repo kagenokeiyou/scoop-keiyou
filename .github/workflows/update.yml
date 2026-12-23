@@ -37,6 +37,8 @@ jobs:
         id: check
         if: github.event_name != 'push'
         continue-on-error: true
+        env:
+          SCOOP_GH_TOKEN: ${{ github.token }}
         run: ./bin/update-bucket.ps1 -ScoopRoot "$PWD/.scoop"
 
       - name: Generate application list

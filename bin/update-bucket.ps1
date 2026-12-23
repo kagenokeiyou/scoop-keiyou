@@ -11,12 +11,14 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket" -File -Filter '*.json'
             throw 'Both checkver and autoupdate are required'
         }
         # Scoop reports some lookup failures through Write-Host even with -ThrowError.
-        $log = & $checkver -App $file.FullName -Update -ThrowError 6>&1
+        $log = & $checkver -App $file.FullName -Update -ThrowError 6>&1 | ForEach-Object {
+            Write-Host $_ -NoNewline:$_.MessageData.NoNewLine
+            $_
+        }
         $message = $log -join ''
-        Write-Host $message
         $result = Get-Content -LiteralPath $file.FullName -Raw
         $version = ($result | ConvertFrom-Json).version
-        if (!$version -or !$message.Contains("$($file.BaseName): $version")) {
+        if (!$version -or $message -notmatch ([regex]::Escape("$($file.BaseName): $version") + '(?:\s|$)')) {
             throw 'Could not confirm the upstream version'
         }
         if (!($result | Test-Json -SchemaFile "$ScoopRoot/schema.json")) {

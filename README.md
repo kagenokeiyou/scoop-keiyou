@@ -15,7 +15,7 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 <!-- apps:start -->
 | 软件 | 包名 | 版本 | 功能 | 架构 |
 | --- | --- | --- | --- | --- |
-| [Remote Control](https://github.com/Peteroooooooo/remote-control) | [`remote-control`](bucket/remote-control.json) | 1.3.6 | 免账号的远程桌面、终端和文件传输 | x64 |
+| [Remote Control](https://github.com/Peteroooooooo/remote-control) | [`remote-control`](bucket/remote-control.json) | 1.3.7-rc.1 | 免账号的远程桌面、终端和文件传输 | x64 |
 <!-- apps:end -->
 
 点击软件名可访问上游项目，点击包名可查看对应的安装清单。

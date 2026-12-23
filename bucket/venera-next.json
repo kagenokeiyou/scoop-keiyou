@@ -1,0 +1,38 @@
+{
+    "version": "1.21.0",
+    "description": "支持本地漫画、WebDAV 和第三方网络漫画源的漫画阅读器",
+    "homepage": "https://github.com/CyrilPeng/Venera-Next",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.21.0/VeneraNext-1.21.0-windows.zip",
+            "hash": "68393fb688e37642f24bc4a96f3d48c493b46a31e488eb535fe744c1b55fd335"
+        }
+    },
+    "extract_dir": "VeneraNext-1.21.0-windows",
+    "bin": [
+        [
+            "VeneraNext.exe",
+            "venera-next"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "VeneraNext.exe",
+            "VeneraNext"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/CyrilPeng/Venera-Next/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "^v([0-9]+(?:\\.[0-9]+)+(?:-[0-9A-Za-z.-]+)?)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v$version/VeneraNext-$version-windows.zip"
+            }
+        },
+        "extract_dir": "VeneraNext-$version-windows"
+    }
+}

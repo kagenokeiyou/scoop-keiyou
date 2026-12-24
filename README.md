@@ -20,23 +20,3 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 <!-- apps:end -->
 
 点击软件名可访问上游项目，点击包名可查看对应的安装清单。
-
-## 管理软件
-
-将 `<包名>` 替换为上表中的包名。例如，安装 Remote Control 时运行 `scoop install keiyou/remote-control`。
-
-| 操作 | 命令 |
-| --- | --- |
-| 从本源安装软件 | `scoop install keiyou/<包名>` |
-| 刷新 Scoop 和所有已添加的软件源 | `scoop update` |
-| 更新指定软件 | `scoop update <包名>` |
-| 卸载指定软件 | `scoop uninstall <包名>` |
-| 移除本软件源 | `scoop bucket rm keiyou` |
-
-## 维护软件源
-
-[GitHub Actions](https://github.com/kagenokeiyou/scoop-keiyou/actions/workflows/update.yml) 每天 UTC 00:23（北京时间 08:23）检查一次上游版本，也可手动运行。发现新版时，Scoop 会更新下载地址和哈希值。推送清单到 `main` 时也会重新生成软件列表。
-
-使用 GitHub Releases 的软件跟随上游 Latest 发布。是否跳过预发布版本以 GitHub 的 `prerelease` 标记为准。即使版本号包含 RC 或 Beta，只要上游将其标为非预发布并设为 Latest，软件源也会更新。
-
-添加软件时，在 `bucket/` 下创建 JSON 清单并配置 `checkver` 和 `autoupdate`。表格使用第一个开始菜单快捷方式的名称，没有快捷方式时使用包名。在本地运行 `pwsh -File bin/update-readme.ps1` 可预览列表。

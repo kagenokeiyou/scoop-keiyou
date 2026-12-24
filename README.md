@@ -43,7 +43,7 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 
 ## 维护软件源
 
-[GitHub Actions](https://github.com/kagenokeiyou/scoop-keiyou/actions/workflows/update.yml) 每天 UTC 00:00（北京时间 08:00）检查一次上游版本，也可手动运行。发现新版时，Scoop 会更新下载地址和哈希值。推送清单到 `main` 时也会重新生成软件列表。
+[GitHub Actions](https://github.com/kagenokeiyou/scoop-keiyou/actions/workflows/update.yml) 每天 UTC 00:23（北京时间 08:23）检查一次上游版本，也可手动运行。发现新版时，Scoop 会更新下载地址和哈希值。推送清单到 `main` 时也会重新生成软件列表。
 
 使用 GitHub Releases 的软件跟随上游 Latest 发布。是否跳过预发布版本以 GitHub 的 `prerelease` 标记为准。即使版本号包含 RC 或 Beta，只要上游将其标为非预发布并设为 Latest，软件源也会更新。
 

@@ -33,14 +33,6 @@ scoop bucket add keiyou https://github.com/kagenokeiyou/scoop-keiyou
 | 卸载指定软件 | `scoop uninstall <包名>` |
 | 移除本软件源 | `scoop bucket rm keiyou` |
 
-## 软件使用说明
-
-### Remote Control
-
-- 从开始菜单打开 **Remote Control**，或运行 `remote-control`。安装时不会启动程序或启用后台服务。
-- 上游建议同时更新各端和自建中转服务，以免版本不兼容。
-- 如果启用过后台服务，请先在应用设置中卸载该服务，再卸载软件。
-
 ## 维护软件源
 
 [GitHub Actions](https://github.com/kagenokeiyou/scoop-keiyou/actions/workflows/update.yml) 每天 UTC 00:23（北京时间 08:23）检查一次上游版本，也可手动运行。发现新版时，Scoop 会更新下载地址和哈希值。推送清单到 `main` 时也会重新生成软件列表。

@@ -1,12 +1,12 @@
 {
-    "version": "1.5.6",
+    "version": "1.5.7",
     "description": "免账号的远程桌面、终端和文件传输",
     "homepage": "https://github.com/Peteroooooooo/remote-control",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Peteroooooooo/remote-control/releases/download/v1.5.6/remote-control.exe",
-            "hash": "1795a42cdb2fbc3ada56a28040f3d59808f1cce1390b6ab150754420a0662f1e"
+            "url": "https://github.com/Peteroooooooo/remote-control/releases/download/v1.5.7/remote-control.exe",
+            "hash": "7491ddb8b30b47b62045834732e8cbd3d190cc59787ecadb34a5c2cbb1ce851d"
         }
     },
     "bin": "remote-control.exe",
